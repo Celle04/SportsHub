@@ -1,0 +1,676 @@
+:root {
+  --sidebar-width: 14rem;
+  --sidebar-bg: #1A237E;
+  --active-item-bg: #3F51B5;
+  --text-light: #E0E7FF;
+  --header-bg: #FFFFFF;
+  --main-bg: #F3F4F6;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--main-bg);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar styles */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--sidebar-bg);
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: fixed;
+  height: 100%;
+  z-index: 10;
+}
+
+/* Main content styles - offsets the fixed sidebar */
+.main-content-wrapper {
+  margin-left: var(--sidebar-width);
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Active navigation item style */
+.nav-item.active {
+  background-color: var(--active-item-bg);
+  border-left: 4px solid #38BDF8;
+  color: white;
+  padding-left: calc(1.5rem - 4px);
+}
+
+/* Card background color to match the images */
+.content-card {
+  background-color: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+}
+
+/* Custom scrollbar for better aesthetics */
+.scroll-container::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-container::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+
+/* Custom styles for the dark blue buttons to match the image */
+.action-button {
+  background-color: #1A237E;
+  color: white;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease-in-out;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+}
+.action-button:hover {
+  background-color: #3F51B5;
+}
+.action-button .icon-group {
+  color: #38BDF8;
+  margin-bottom: 0.5rem;
+}
+.action-button span { font-size: 1.25rem; font-weight: 600; }
+
+/* Style for the input fields in the form */
+.form-input {
+  border: 1px solid #D1D5DB;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  width: 100%;
+  outline: none;
+  transition: all 0.15s ease-in-out;
+}
+.form-input:focus {
+  border-color: #4F46E5;
+  box-shadow: 0 0 0 1px #4F46E5;
+}
+/* ----------------- Upcoming Events Styles ----------------- */
+.events-container {
+  padding: 2rem;
+}
+
+.events-container h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #1f2937;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .events-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .events-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.event-card {
+  background: linear-gradient(135deg, #f3f4fd, #e8f0ff);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  position: relative;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.event-details h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.25rem;
+}
+
+.event-details p {
+  font-size: 0.9rem;
+  color: #4b5563;
+  margin: 2px 0;
+}
+
+.event-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.event-actions a,
+.event-actions button {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.event-actions .edit {
+  background-color: #10b981;
+  color: white;
+}
+
+.event-actions .edit:hover {
+  background-color: #059669;
+}
+
+.event-actions .delete {
+  background-color: #ef4444;
+  color: white;
+}
+
+.event-actions .delete:hover {
+  background-color: #b91c1c;
+}
+
+.today-badge {
+  background-color: #fef9c3;
+  color: #b45309;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 8px;
+  margin-left: 0.5rem;
+}
+
+.add-event-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #3F51B5;
+  color: white;
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease;
+}
+
+.add-event-button:hover {
+  background-color: #2563eb;
+}
+/* Global */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f9fafb;
+  color: #1f2937;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  height: 48px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-center ul {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  font-weight: 600;
+  color: #374151;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #2563eb;
+}
+
+/* Buttons */
+.btn-outline {
+  padding: 0.5rem 1.2rem;
+  border: 2px solid #2563eb;
+  color: #2563eb;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.btn-outline:hover {
+  background: #2563eb;
+  color: #fff;
+}
+
+.btn-filled {
+  padding: 0.5rem 1.2rem;
+  background: #2563eb;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.btn-filled:hover {
+  background: #1e40af;
+}
+
+/* ================= HERO ================= */
+.hero {
+  padding: 5rem 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: #fff;
+}
+
+.headline {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.subheadline {
+  max-width: 720px;
+  margin: 0 auto 3rem;
+  font-size: 1.1rem;
+}
+
+/* Features */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: auto;
+}
+
+.feature {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 1.2rem;
+  border-radius: 10px;
+  font-size: 1.1rem;
+}
+
+/* ================= SECTIONS ================= */
+.section {
+  padding: 4rem 2rem;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.section-text {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 1rem;
+  color: #4b5563;
+}
+
+/* ================= TEAMS ================= */
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.team-card {
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+/* ==================================== */
+/* =========== LOGIN PAGE ============= */
+/* ==================================== */
+
+/* Ensure the page takes full height */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #f0f2f5; /* subtle page background */
+}
+
+/* Center the login container */
+.login-page-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  padding: 20px; /* for small screens */
+  box-sizing: border-box;
+}
+
+/* Login box */
+.login-container {
+  display: flex;
+  width: 850px;
+  max-width: 100%; /* responsive */
+  height: 480px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  margin: auto; /* ensures centering */
+}
+
+/* LEFT SIDE */
+.login-left {
+  background: #07105a;
+  width: 45%;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  text-align: center;
+}
+
+.login-left h1 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.login-left img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top: 15px;
+  border: 4px solid #fff;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+
+/* RIGHT SIDE */
+.login-right {
+  width: 55%;
+  padding: 40px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* vertically center content */
+  position: relative;
+  background: url("C:\\Users\\USER\\Downloads\\ce5d648b-e835-478d-b2ba-6ca80d985306.png") no-repeat bottom right;
+  background-size: 600px;
+}
+
+.login-right h2 {
+  color: #07105a;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-right form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.login-right input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.login-right button {
+  background: #07105a;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.login-right button:hover {
+  background: #0b147a;
+}
+
+/* Footer links */
+.login-footer {
+  margin-top: 10px;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  color: #07105a;
+}
+
+.login-footer a {
+  text-decoration: none;
+  color: #07105a;
+  font-weight: 600;
+}
+
+.login-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 900px) {
+  .login-container {
+    flex-direction: column;
+    height: auto;
+  }
+  
+  .login-left, .login-right {
+    width: 100%;
+    padding: 30px 20px;
+  }
+}
+/* ==================================== */
+/* =========== SIGNUP PAGE ============ */
+/* ==================================== */
+
+.signup-page-body {
+  background: #f6f8fc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.signup-container {
+  display: flex;
+  width: 850px;
+  height: 520px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border: 2px solid #1e50ff;
+}
+
+.signup-left {
+  width: 40%;
+  background: #07105a;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.signup-left h1 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  line-height: 1.5;
+  color: white; 
+}
+
+.signup-left img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top: 15px;
+  border: 4px solid #fff;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+.signup-right {
+  width: 60%;
+  padding: 30px;
+  /* Keep background image link if it's necessary */
+  background: url("C:\\Users\\USER\\Downloads\\ce5d648b-e835-478d-b2ba-6ca80d985306.png") no-repeat bottom right;
+  background-size: 300px;
+}
+
+.signup-right h2 {
+  color: #07105a;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.signup-right form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.signup-right input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.signup-right button {
+  background: #07105a;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.signup-right button:hover {
+  background: #0b147a;
+}
+
+.signup-footer {
+  margin-top: 10px;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  color: #07105a;
+}
+
+.signup-footer a {
+  text-decoration: none;
+  color: #07105a;
+  font-weight: 600;
+}
+
+.signup-footer a:hover {
+  text-decoration: underline;
+}
+
+.signup-right .divider {
+  text-align: center;
+  margin-top: 5px;
+  color: #07105a;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.signup-right .social-buttons {
+  display: flex;
+  margin-top: 10px;
+}
+
+.signup-right .social-buttons button {
+  background: #fff;
+  color: #07105a;
+  border: 1px solid #07105a;
+  padding: 8px 15px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+  margin-top: 5px;
+}
+
+.signup-right .social-buttons button:hover {
+  background: #e3e8ff;
+}
+
+.signup-right .social-buttons button i {
+  font-size: 16px;
+}
